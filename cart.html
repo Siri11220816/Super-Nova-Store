@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Super Nova Store</div>
+    <a href="index.html" class="cart-btn">Continue Shopping</a>
+</header>
+
+<div class="cart-container">
+
+    <h1>Your Shopping Cart</h1>
+
+    <div id="cartItems"></div>
+
+    <div class="total" id="total"></div>
+
+    <button onclick="checkout()" style="margin-top:20px;">
+        Checkout
+    </button>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let total = 0;
+
+const cartItems = document.getElementById("cartItems");
+
+if(cart.length === 0){
+
+    cartItems.innerHTML = `
+        <div class="card">
+            <div class="card-content">
+                <h3>Your cart is empty</h3>
+                <p>Add some products to continue shopping.</p>
+            </div>
+        </div>
+    `;
+
+}else{
+
+    cart.forEach(item => {
+
+        total += item.price;
+
+        cartItems.innerHTML += `
+        <div class="card" style="margin-top:20px;">
+            <div class="card-content">
+                <h3>${item.name}</h3>
+                <div class="price">₹${item.price}</div>
+            </div>
+        </div>
+        `;
+
+    });
+
+}
+
+document.getElementById("total").innerHTML =
+`Total Amount : ₹${total}`;
+
+function checkout(){
+
+    if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert("Order Placed Successfully!");
+
+    localStorage.removeItem("cart");
+
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
